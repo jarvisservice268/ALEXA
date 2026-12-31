@@ -1,0 +1,15 @@
+1. Belajar Sampai Data yang Dicari Ditemukan
+Saat Alexa terhubung ke internet untuk mempelajari suatu topik (learn_from_internet() dan _autonomous_learn_worker()), Alexa tidak berhenti pada satu sumber saja, melainkan mencoba bertahap sampai data ditemukan:
+Variasi kata kunci topik (_build_topic_variants() — kalimat utuh, versi tanpa kata pengisi, dan kata kunci utama).
+Wikipedia Bahasa Indonesia → Wikipedia Bahasa Inggris → DuckDuckGo Instant Answer API (_ddg_search_summary()).
+Semua hasil yang ditemukan otomatis disimpan ke database memori offline (memory.json), dan tetap langsung berhenti seketika bila diperintahkan "berhenti belajar" / "putus koneksi".
+2. Status ONLINE dengan Lampu Hijau saat Terhubung / Diizinkan
+Di header atas (#netStatusPill), indikator sekarang menyala dengan lampu hijau (#22c55e):
+Internet diizinkan / siap: tampil ONLINE dengan lampu hijau menyala.
+Sedang aktif belajar / mencari data: tampil ONLINE — BELAJAR dengan lampu hijau berkedip + banner hijau berisi jumlah data tersimpan, topik yang sedang dicari, dan tombol Putus & Berhenti.
+Diputus atas perintah mutlak: berubah menjadi lampu merah TERPUTUS (MUTLAK).
+Hasil Pengujian
+Uji unit lulus: get_network_status() mengembalikan online: True (activity: 'ONLINE') saat diizinkan, locked: True (activity: 'DISCONNECTED') saat diputus mutlak, serta fallback pencarian DuckDuckGo berhasil menemukan data saat Wikipedia tidak mengembalikan hasil.
+Uji HTTP pada /api/network/status dan / mengembalikan 200 OK dengan status ONLINE dan CSS/JS lampu hijau terverifikasi.
+
+Silakan restart server (hentikan_tole.bat → jalankan_background.vbs atau python server.py) lalu refresh browser untuk melihat lampu hijau ONLINE!

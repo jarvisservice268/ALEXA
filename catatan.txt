@@ -1,0 +1,11 @@
+Cara Pakai Cepat
+Aktifkan Ngrok HTTPS di Windows: jalankan aktifkan_ngrok.bat (jika diminta, 
+tempel authtoken gratis dari dashboard.ngrok.com/get-started/your-authtoken),
+ lalu buka URL https://....ngrok-free.app di Chrome tablet Android.
+Tablet Android: karena dibuka lewat HTTPS Ngrok, ketuk tombol Izinkan 
+& Nyalakan Mic (atau ikon orb) lalu pilih Izinkan / Allow saat popup
+izin mikrofon & kamera muncul. Linux Mint: install paket alexa-assistant_1.0.0_all.deb 
+lewat sudo apt install -y ./alexa-assistant_1.0.0_all.deb 
+
+agar ffmpeg/zenity/chromium ikut terpasang jika belum ada; bila pakai Firefox atau Chromium open-source tanpa Web Speech API bawaan, 
+isi Gemini API Key di Pengaturan agar fallback audio suara dapat mentranskripsikan ucapan.

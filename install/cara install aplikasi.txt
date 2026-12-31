@@ -1,0 +1,83 @@
+====================================================================
+CARA INSTALL APLIKASI DESKTOP ALEXA ASSISTANT (WINDOWS & LINUX)
+====================================================================
+
+1. PERSIAPAN FILE BUILD
+--------------------------------------------------------------------
+Jika Anda baru saja mengubah kode aplikasi (server.py, index.html, dll.),
+jalankan perintah berikut di Terminal / PowerShell dari folder proyek:
+
+    python build_packages.py
+
+Hasil paket installer otomatis dibuat di:
+    C:\Users\xerox\AppData\Local\Temp\alexa_build\
+
+File yang dihasilkan:
+- AlexaAssistant.exe             (Launcher aplikasi Windows)
+- AlexaInstaller.exe             (Installer aplikasi Windows)
+- alexa-assistant_1.0.0_all.deb  (Paket installer Linux Ubuntu/Debian)
+
+
+2. CARA INSTALL DI WINDOWS (.exe)
+--------------------------------------------------------------------
+Prasyarat:
+- Python 3 sudah terpasang di Windows.
+- Google Chrome (atau browser modern lain) sudah terpasang.
+
+Langkah Instalasi:
+a. Buka folder hasil build:
+   C:\Users\xerox\AppData\Local\Temp\alexa_build\
+b. Pastikan file aplikasi berikut berada satu folder dengan AlexaInstaller.exe
+   (salin dari folder proyek c:\Users\xerox\Pictures\UNENG\projeck\ jika belum ada):
+   - server.py
+   - index.html
+   - db_manager.py
+   - file_search.py
+   - manifest.json
+   - sw.js
+   - AlexaAssistant.exe
+c. Klik dua kali file "AlexaInstaller.exe".
+d. Installer akan menyalin aplikasi ke:
+   %LOCALAPPDATA%\Programs\AlexaAssistant
+   dan otomatis membuat shortcut "Alexa Assistant" di Desktop serta Start Menu.
+e. Klik "Yes" saat installer selesai untuk langsung menjalankan Alexa,
+   atau buka lewat shortcut "Alexa Assistant" di Desktop.
+
+
+3. CARA INSTALL DI LINUX / UBUNTU / DEBIAN (.deb)
+--------------------------------------------------------------------
+Prasyarat:
+- Python 3 sudah terpasang (biasanya sudah bawaan di Ubuntu/Debian).
+
+Langkah Instalasi:
+a. Salin file "alexa-assistant_1.0.0_all.deb" ke komputer Linux Anda.
+b. Buka Terminal di folder tempat file .deb tersebut disimpan.
+c. Jalankan salah satu perintah berikut:
+
+   Cara 1 (disarankan):
+       sudo apt install ./alexa-assistant_1.0.0_all.deb
+
+   Cara 2 (menggunakan dpkg):
+       sudo dpkg -i alexa-assistant_1.0.0_all.deb
+       sudo apt-get install -f
+
+d. Lokasi file terpasang di Linux:
+   - Program utama : /usr/share/alexa-assistant/
+   - Perintah CLI  : /usr/bin/alexa-assistant
+   - Menu Desktop  : /usr/share/applications/alexa-assistant.desktop
+   - Ikon          : /usr/share/icons/hicolor/192x192/apps/alexa-assistant.png
+
+e. Cara menjalankan Alexa di Linux:
+   - Buka menu aplikasi (Show Applications) dan cari "Alexa Assistant", ATAU
+   - Ketik perintah berikut di Terminal:
+       alexa-assistant
+
+f. Cara menghapus (uninstall) di Linux:
+       sudo apt remove alexa-assistant
+
+
+4. TIPS PEMBARUAN (UPDATE)
+--------------------------------------------------------------------
+Jika ada pembaruan tampilan atau fitur baru pada aplikasi yang sedang dibuka,
+tekan tombol "Refresh" di sebelah kanan "Mode Lokal" pada pojok kanan atas
+layar Alexa agar pembaruan langsung aktif.
